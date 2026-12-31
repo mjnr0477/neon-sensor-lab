@@ -234,7 +234,7 @@ function buildSessionPayload() {
 
   return {
     project: "Neon Sensor Lab",
-    device: "Neon Ray Ultra M",
+    device: window.NeonDeviceMetadata?.getDeviceLabel(navigator) || "Device model not exposed by browser",
     startedAt: state.startedAt?.toISOString() || null,
     endedAt: new Date().toISOString(),
     sampleCount: state.samples.length,
